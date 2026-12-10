@@ -16,4 +16,8 @@ const lines = [
 
 const out = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "entry.txt"), lines.join("\n"), "utf8");
+const text = lines.join("\n");
+if (text.length < 1 || text.length > 1000) {
+  throw new Error(`entry length ${text.length} outside the 1-1000 char gate`);
+}
+writeFileSync(join(out, "entry.txt"), text, "utf8");
